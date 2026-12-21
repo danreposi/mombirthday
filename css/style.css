@@ -1,5 +1,5 @@
 :root{--rosa:#c98f93;--rosa2:#a66a70;--marfim:#faf5ee;--bege:#eadfd0;--ouro:#b89a5e;--txt:#4a3b3b;
---serif:'Cormorant Garamond',Georgia,serif;--corpo:'Lora',Georgia,serif;--cursiva:'Pinyon Script','Brush Script MT',cursive}
+--serif:'Cormorant Garamond',Georgia,serif;--corpo:'Lora',Georgia,serif;--cursiva:'Bodoni Moda',Georgia,serif}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--marfim);color:var(--txt);font-family:var(--corpo);overflow:hidden}
 button{font:inherit;cursor:pointer}

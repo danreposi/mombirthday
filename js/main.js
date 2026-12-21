@@ -6,14 +6,15 @@ var $=function(id){return document.getElementById(id)};
 var topo=$('topo'),nav=$('nav'),prog=$('progresso'),bp=$('proximo'),bv=$('voltar');
 
 /* Fotos: troque/adicione nomes aqui (arquivos em assets/images/) */
-var FOTOS=['foto-04.jpg','foto-02.jpg','foto-03.jpg','foto-01.jpg','foto-05.jpg','foto-06.jpg','foto-07.jpg','foto-08.jpg'];
+var FOTOS=['foto-04.webp','foto-02.webp','foto-03.webp','foto-01.webp','foto-05.webp','foto-06.webp','foto-07.webp','foto-08.webp'];
 var album=$('album');
-FOTOS.forEach(function(n,k){
+function montarAlbum(){FOTOS.forEach(function(n,k){
   var f=document.createElement('figure');f.style.setProperty('--d',(k*.12)+'s');
-  var im=new Image();im.src='assets/images/'+n;im.alt='Fotografia da Joyce';im.loading='lazy';im.decoding='async';
+  var im=new Image();im.src='assets/images/'+n;im.alt='Fotografia da Joyce';im.decoding='async';
   im.onerror=function(){f.remove()};
   f.appendChild(im);album.appendChild(f);
-});
+});}
+setTimeout(montarAlbum,900);
 
 /* Flores */
 var POS={
@@ -37,7 +38,7 @@ function plantar(){
       im.style.cssText='left:'+f[1]+'%;top:'+f[2]+'%;width:min('+f[3]+'vw,'+(f[3]*8)+'px);--r:'+f[4]+'deg;animation-delay:'+f[6]+'s,'+f[6]+'s;'+(f[5]?'filter:blur('+f[5]+'px) drop-shadow(0 18px 16px rgba(80,35,40,.25))':'');
       im.onload=function(){feitos++;box.appendChild(im);fim()};
       im.onerror=function(){fim()};
-      im.src='assets/flores/'+f[0]+'.png';
+      im.src='assets/flores/'+f[0]+'.webp';
     });
     function fim(){vistos++;if(vistos===cfg.length&&!feitos)plantarSVG(box)}
   });
@@ -82,7 +83,7 @@ bv.onclick=function(){
 $('recomecar').onclick=function(){mostrar(0)};
 
 /* Música (opcional) */
-var audio=new Audio('assets/audio/piano.mp3');audio.loop=true;audio.volume=0;audio.preload='auto';
+var audio=new Audio('assets/audio/piano.mp3');audio.loop=true;audio.volume=0;audio.preload='metadata';
 var bm=$('btnMusica'),vol=$('volume'),tocando=false;
 audio.onerror=function(){$('musica').hidden=true};
 bm.onclick=function(){
