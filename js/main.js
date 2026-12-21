@@ -11,7 +11,7 @@ var album=$('album');
 FOTOS.forEach(function(n,k){
   var f=document.createElement('figure');f.style.setProperty('--d',(k*.12)+'s');
   var im=new Image();im.src='assets/images/'+n;im.alt='Fotografia da Joyce';im.loading='lazy';im.decoding='async';
-  im.onerror=function(){f.classList.add('vazia');im.remove()};
+  im.onerror=function(){f.remove()};
   f.appendChild(im);album.appendChild(f);
 });
 
@@ -26,8 +26,8 @@ function flor(t,c){
 }
 function folha(t){return '<svg viewBox="0 0 40 80" width="'+t*.35+'" height="'+t*.7+'"><path d="M20 78C4 55 4 25 20 2c16 23 16 53 0 76z" fill="#a9b49a"/><path d="M20 78V10" stroke="#fff" stroke-opacity=".5" fill="none"/></svg>'}
 var CAM={
- abertura:[['rosa-1',-14,0,50,-25,0,0,'t'],['rosa-3',66,-4,34,15,3,.3,'t'],['rosa-2',62,56,46,12,0,.5,'f'],['rosa-3',-8,66,30,-20,5,.7,'f'],['rosa-2',-10,36,20,25,2,.9,'t']],
- final:[['rosa-1',-14,4,48,-20,0,.2,'t'],['rosa-2',64,0,44,18,0,.5,'t'],['rosa-3',-8,64,38,10,0,.8,'f'],['rosa-1',70,66,40,150,0,1,'f'],['rosa-3',38,82,26,0,4,1.2,'f']]};
+ abertura:[['rosa-1',-16,-2,46,-25,0,0,'t'],['rosa-3',68,-2,30,15,3,.3,'t'],['rosa-2',72,72,40,12,0,.5,'f'],['rosa-3',-12,74,30,-20,5,.7,'f']],
+ final:[['rosa-1',-14,-3,42,-20,0,.2,'t'],['rosa-2',70,-3,36,18,0,.5,'t'],['rosa-3',-10,76,34,10,0,.8,'f'],['rosa-1',70,78,34,150,0,1,'f'],['rosa-3',38,90,22,0,4,1.2,'f']]};
 var EXT=['png','webp'];
 function plantar(){
   document.querySelectorAll('[data-flores]').forEach(function(box){
@@ -78,18 +78,26 @@ bv.onclick=function(){
   if(ps.length&&passo>0){ps[passo].classList.remove('on');passo--;ps[passo].classList.add('on');rotulo();return}
   if(i>1)mostrar(i-1);
 };
-$('comecar').onclick=function(){mostrar(1)};
+
 $('recomecar').onclick=function(){mostrar(0)};
 
 /* Música (opcional) */
-var audio=new Audio('assets/audio/piano.mp3');audio.loop=true;audio.volume=.5;audio.preload='none';
+var audio=new Audio('assets/audio/piano.mp3');audio.loop=true;audio.volume=0;audio.preload='auto';
 var bm=$('btnMusica'),vol=$('volume'),tocando=false;
 audio.onerror=function(){$('musica').hidden=true};
 bm.onclick=function(){
   if(tocando){audio.pause();tocando=false;bm.textContent='Ligar música';return}
-  audio.play().then(function(){tocando=true;bm.textContent='Desligar música'}).catch(function(){$('musica').hidden=true});
+  audio.volume=+vol.value;audio.play().then(function(){tocando=true;bm.textContent='Desligar música'}).catch(function(){});
 };
 vol.oninput=function(){audio.volume=+vol.value};
 
+function ligar(){
+  audio.play().then(function(){
+    tocando=true;bm.textContent='Desligar música';
+    var alvo=+vol.value,t0=Date.now();
+    (function f(){var p=Math.min((Date.now()-t0)/3000,1);audio.volume=alvo*p;if(p<1&&tocando)requestAnimationFrame(f)})();
+  }).catch(function(){});
+}
+$('comecar').onclick=function(){mostrar(1);if(!tocando)ligar()};
 mostrar(0);
 })();
