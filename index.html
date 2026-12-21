@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Joyce</title>
+<meta name="theme-color" content="#faf5ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo" id="topo" hidden>
+  <span id="progresso" aria-live="polite"></span>
+  <span class="musica" id="musica">
+    <button id="btnMusica" type="button">Ligar música</button>
+    <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+  </span>
+</header>
+
+<main id="palco">
+
+<section class="cena abertura" data-cena>
+  <div class="flores" data-flores="abertura" aria-hidden="true"></div>
+  <div class="centro">
+    <p class="pequeno">Um presente para</p>
+    <div class="palco-titulo">
+      <h1>Joyce</h1>
+      <div class="arco"><img src="assets/images/foto-04.jpg" alt="Joyce"></div>
+    </div>
+    <p class="feliz">Feliz aniversário, Mãe!</p>
+    <button class="btn grande" id="comecar" type="button">Começar minha surpresa</button>
+  </div>
+</section>
+
+<section class="cena fotos" data-cena>
+  <div class="miolo">
+    <p class="pequeno kicker">Álbum</p><h2>Uma homenagem em fotografias</h2>
+    <div class="album" id="album"></div>
+  </div>
+</section>
+
+<section class="cena historia" data-cena>
+  <div class="miolo estreito">
+    <p class="pequeno kicker">Mãe e filho</p><h2>Nossa história</h2>
+    <p class="destaque">A senhora não é só minha mãe.<br>É a minha melhor amiga.</p>
+    <p>Sou uma pessoa mais reservada e nem sempre falo o que sinto. Mas isso nunca mudou o tamanho do que sinto pela senhora.</p>
+    <p>Nada aqui precisa de data ou de uma lembrança especial. Basta ser a senhora: carinhosa, protetora, divertida e forte do seu jeito.</p>
+  </div>
+</section>
+
+<section class="cena mensagens" data-cena>
+  <div class="miolo estreito">
+    <p class="pequeno kicker">Em poucas palavras</p><h2>Pequenas mensagens</h2>
+    <div class="msgs">
+      <p data-passo>Admiro a sua força para enfrentar as dificuldades.</p>
+      <p data-passo>Obrigado por todo o seu carinho.</p>
+      <p data-passo>Obrigado por cuidar de mim, sempre.</p>
+      <p data-passo>A senhora é guerreira, e eu sei o quanto isso custa.</p>
+      <p data-passo>Tenho muito orgulho de ser seu filho.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cena carta" data-cena>
+  <article class="miolo estreito papel">
+    <p class="pequeno kicker">Carta</p><h2>Uma carta de filho para mãe</h2>
+    <p>Mãe,</p>
+    <p>Eu sou meio reservado e nem sempre consigo dizer o que sinto. Por isso resolvi escrever.</p>
+    <p>A senhora é minha mãe, e também é a minha melhor amiga. Com a senhora eu posso rir, brincar e ser eu mesmo.</p>
+    <p>O que mais admiro na senhora é a força que tem para enfrentar as dificuldades. A senhora é guerreira, batalhadora e independente, e nunca deixou de ser carinhosa e de me proteger.</p>
+    <p>Quero agradecer pelo carinho e pelo cuidado. Eles estão em tantas coisas pequenas que às vezes nem sei falar de todas, mas eu sinto.</p>
+    <p>Quero que a senhora tenha orgulho de ser minha mãe, porque eu tenho muito orgulho de ser seu filho.</p>
+    <p>Eu te amo muito, mesmo quando não digo.</p>
+    <p class="assin">Leo</p>
+  </article>
+</section>
+
+<section class="cena final" data-cena>
+  <div class="flores" data-flores="final" aria-hidden="true"></div>
+  <div class="centro">
+    <p class="grande-texto">Independentemente de onde a vida me levar, sempre vou ter orgulho de ser seu filho.</p>
+    <p class="feliz">Feliz aniversário, Mãe.<br>Eu te amo!</p>
+    <button class="btn" id="recomecar" type="button">Recomeçar homenagem</button>
+    <p class="credito">Música: “A Memory Away”, de Tanner Helland (CC BY 4.0) — github.com/tannerhelland/free-music</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav" id="nav" hidden>
+  <button class="btn clara" id="voltar" type="button">Voltar</button>
+  <button class="btn" id="proximo" type="button">Continuar</button>
+</nav>
+<script src="js/main.js"></script>
+</body>
+</html>
