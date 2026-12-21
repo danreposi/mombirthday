@@ -96,3 +96,8 @@ h2{font-family:var(--didone);font-style:italic;font-weight:400;letter-spacing:-.
 .abertura h1{position:relative;left:auto;right:auto;top:auto;transform:none;margin-top:-.5em;z-index:3;font-size:clamp(4.8rem,27vw,11rem);text-shadow:0 4px 30px rgba(120,60,65,.35)}
 .abertura .centro{padding-top:0}
 .fl.t,.fl.f{z-index:1}
+
+/* ---- v4: recorte na frente do nome ---- */
+.palco-titulo{height:min(56svh,470px);display:block}
+.abertura h1{position:absolute;left:0;right:0;top:54%;transform:translateY(-50%);margin:0;z-index:1;font-size:clamp(5.5rem,33vw,13rem);text-shadow:none}
+.recorte{position:relative;z-index:2;display:block;height:100%;width:auto;max-width:92vw;object-fit:contain;margin:0 auto;filter:drop-shadow(0 18px 22px rgba(90,40,45,.25))}
